@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Room Reservation</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Study Room Reservation</h1>
+    <p>Reserve a library study room for your group. Rooms can be booked for up to 3 hours at a time, and the end time must be after the start time.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Reservation details</h2>
+      <form id="booking-form" novalidate>
+        <div class="field">
+          <label for="room">Room</label>
+          <select id="room" name="room" required>
+            <option value="">Choose a room</option>
+            <option>Room A (up to 4 people)</option>
+            <option>Room B (up to 6 people)</option>
+            <option>Room C (up to 8 people)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="e.g. Mary Anne Marcelo" required>
+        </div>
+
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date" required>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="start">Start time</label>
+            <input type="time" id="start" name="start" required>
+          </div>
+          <div class="field">
+            <label for="end">End time</label>
+            <input type="time" id="end" name="end" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="people">Number of people</label>
+          <input type="number" id="people" name="people" min="1" max="8" value="2" required>
+        </div>
+
+        <fieldset class="field">
+          <legend>Purpose</legend>
+          <label class="choice"><input type="radio" name="purpose" value="Group study" checked> Group study</label>
+          <label class="choice"><input type="radio" name="purpose" value="Project meeting"> Project meeting</label>
+          <label class="choice"><input type="radio" name="purpose" value="Review session"> Review session</label>
+        </fieldset>
+
+        <button type="submit">Reserve a Room</button>
+      </form>
+
+      <div id="feedback" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sample project for Web Programming Laboratory Activity 3.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
